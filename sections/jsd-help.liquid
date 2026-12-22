@@ -1,0 +1,407 @@
+{% comment %}
+  Section contract.
+  Help page: renders the page's own content inside the shared Jannat & Sadaf
+  help layout (summary cards, tables, notes, callouts, FAQ accordions, contact
+  box). The page's text and links are edited in Shopify admin > Pages; the
+  classes below (jsd-*) give it the shared look. Also styles Shopify's policy
+  pages (/policies/*) so they match.
+  @example
+  <!-- Assign a page the "help" or "help-contact" template -->
+{% endcomment %}
+
+<div class="jsd">
+  {{ page.content }}
+</div>
+
+{% stylesheet %}
+  .jsd {
+    --jsd-ink: #2b2620;
+    --jsd-body: #5f574d;
+    --jsd-muted: #6b6258;
+    --jsd-gold: #8a6f45;
+    --jsd-rule: #ddd3c2;
+    --jsd-card: #fffdf9;
+    --jsd-tint: #efe8dc;
+    --jsd-serif: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+    --jsd-sans: 'Montserrat', 'Helvetica Neue', sans-serif;
+  }
+
+  .jsd {
+    box-sizing: border-box;
+    max-width: 1008px;
+    margin-inline: auto;
+    padding: clamp(40px, 6vw, 72px) 24px clamp(56px, 8vw, 96px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 5vw, 64px);
+    font-family: var(--jsd-sans);
+    font-weight: 400;
+    color: var(--jsd-ink);
+  }
+
+  .jsd *,
+  .jsd *::before,
+  .jsd *::after {
+    box-sizing: border-box;
+  }
+
+  .jsd :is(h1, h2, h3, p, ul) {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .jsd a {
+    color: var(--jsd-ink);
+  }
+
+  .jsd a:hover {
+    color: var(--jsd-gold);
+  }
+
+  .jsd-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 640px;
+  }
+
+  .jsd .jsd-eyebrow,
+  .jsd .jsd-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--jsd-gold);
+  }
+
+  .jsd h1 {
+    font-family: var(--jsd-serif);
+    font-weight: 500;
+    font-size: clamp(38px, 5vw, 52px);
+    line-height: 1.05;
+    color: var(--jsd-ink);
+  }
+
+  .jsd h2 {
+    font-family: var(--jsd-serif);
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 34px);
+    line-height: 1.15;
+    color: var(--jsd-ink);
+  }
+
+  .jsd h3 {
+    font-family: var(--jsd-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--jsd-ink);
+  }
+
+  .jsd-lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--jsd-body);
+  }
+
+  .jsd-text,
+  .jsd p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--jsd-body);
+  }
+
+  .jsd-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .jsd-section > .jsd-text {
+    max-width: 640px;
+  }
+
+  .jsd-subhead {
+    font-size: 13px !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    margin-top: 12px !important;
+  }
+
+  .jsd-cards,
+  .jsd-know,
+  .jsd-kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .jsd-card {
+    background: var(--jsd-card);
+    border: 1px solid #e6ddcd;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .jsd .jsd-card__title {
+    font-family: var(--jsd-serif);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--jsd-ink);
+  }
+
+  .jsd-card p:not(.jsd-label, .jsd-card__title) {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .jsd-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    border-block: 1px solid var(--jsd-rule);
+    padding: 18px 0;
+  }
+
+  .jsd .jsd-pills span {
+    font-size: 12px;
+    color: var(--jsd-muted);
+    padding-inline-end: 6px;
+  }
+
+  .jsd .jsd-pills a {
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid #cfc4b2;
+    border-radius: 999px;
+    padding: 10px 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .jsd .jsd-pills a:hover {
+    border-color: var(--jsd-ink);
+    color: var(--jsd-ink);
+  }
+
+  .jsd-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jsd-rule);
+    background: var(--jsd-card);
+  }
+
+  .jsd-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+
+  .jsd-table th,
+  .jsd-table td {
+    text-align: start;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--jsd-rule);
+    color: var(--jsd-ink);
+  }
+
+  .jsd-table thead th {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    vertical-align: bottom;
+    color: var(--jsd-muted);
+    background: var(--jsd-tint);
+  }
+
+  .jsd-table tbody th {
+    font-weight: 500;
+  }
+
+  .jsd-table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+
+  .jsd-table .jsd-dim {
+    color: var(--jsd-muted);
+  }
+
+  .jsd-kv > div {
+    border: 1px solid var(--jsd-rule);
+    background: var(--jsd-card);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .jsd-kv strong {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .jsd-notes {
+    padding-inline-start: 18px;
+  }
+
+  .jsd .jsd-notes li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--jsd-body);
+  }
+
+  .jsd-callout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    background: var(--jsd-tint);
+    padding: 36px;
+  }
+
+  .jsd-callout > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .jsd-callout p {
+    color: #4a433b;
+  }
+
+  .jsd-know {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .jsd-know > div {
+    border-top: 1px solid var(--jsd-ink);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .jsd-know p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .jsd-faq {
+    border-top: 1px solid var(--jsd-rule);
+  }
+
+  .jsd-faq details {
+    border-bottom: 1px solid var(--jsd-rule);
+  }
+
+  .jsd-faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--jsd-ink);
+  }
+
+  .jsd-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .jsd-faq summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--jsd-gold);
+  }
+
+  .jsd-faq details[open] summary::after {
+    content: '\2013';
+  }
+
+  .jsd-faq details > p {
+    padding-block-end: 22px;
+    max-width: 720px;
+  }
+
+  .jsd-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--jsd-ink);
+    padding: 28px 32px;
+  }
+
+  .jsd-cta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .jsd .jsd-cta__title {
+    font-family: var(--jsd-serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--jsd-ink);
+  }
+
+  .jsd-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .jsd .jsd-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--jsd-ink);
+    color: #f7f3ec;
+    border: 1px solid var(--jsd-ink);
+  }
+
+  .jsd .jsd-btn:hover {
+    background: transparent;
+    color: var(--jsd-ink);
+  }
+
+  .jsd .jsd-btn--ghost {
+    background: transparent;
+    color: var(--jsd-ink);
+  }
+
+  .jsd .jsd-btn--ghost:hover {
+    background: var(--jsd-ink);
+    color: #f7f3ec;
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Help page",
+  "tag": "section",
+  "class": "jsd-help",
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

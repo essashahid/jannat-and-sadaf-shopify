@@ -1,0 +1,227 @@
+{% comment %}
+  Section contract.
+  About Us page: brand story, founders, craft, collections and studio details.
+  All text, photos and links are edited in the theme editor. Milestones and
+  collection links are blocks.
+  @example
+  <!-- Assign a page the "about" template -->
+{% endcomment %}
+
+{%- liquid
+  assign milestones = section.blocks | where: 'type', 'milestone'
+  assign collection_links = section.blocks | where: 'type', 'collection_link'
+-%}
+
+{{ 'jsd-about.css' | asset_url | stylesheet_tag }}
+
+<div class="jsda">
+  <header class="jsda-hero">
+    <div class="jsda-hero__text">
+      <p class="jsda-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1>{{ section.settings.heading | escape | newline_to_br }}</h1>
+      <div class="jsda-lead">{{ section.settings.lead }}</div>
+    </div>
+    {%- if section.settings.hero_image != blank -%}
+      <div class="jsda-hero__media">
+        {{
+          section.settings.hero_image
+          | image_url: width: 2000
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '500, 800, 1100, 1500, 2000',
+            sizes: '(min-width: 900px) 54vw, 100vw',
+            alt: section.settings.hero_alt
+        }}
+      </div>
+    {%- endif -%}
+  </header>
+
+  <section class="jsda-wrap jsda-story">
+    <h2>{{ section.settings.story_heading | escape }}</h2>
+    <div class="jsda-rte">{{ section.settings.story_text }}</div>
+    {%- if milestones.size > 0 -%}
+      <ol class="jsda-timeline">
+        {%- for block in milestones -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="jsda-timeline__year">{{ block.settings.year | escape }}</span>
+            <span class="jsda-timeline__text">{{ block.settings.text | escape }}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </section>
+
+  <section class="jsda-founders">
+    <div class="jsda-wrap jsda-founders__inner">
+      {%- if section.settings.founders_image != blank -%}
+        <div class="jsda-founders__media">
+          {{
+            section.settings.founders_image
+            | image_url: width: 1600
+            | image_tag:
+              loading: 'lazy',
+              widths: '400, 700, 1000, 1600',
+              sizes: '(min-width: 900px) 42vw, 100vw',
+              alt: section.settings.founders_alt
+          }}
+        </div>
+      {%- endif -%}
+      <div class="jsda-founders__text">
+        <h2>{{ section.settings.founders_heading | escape }}</h2>
+        <div class="jsda-rte">{{ section.settings.founders_text }}</div>
+        {%- if section.settings.quote != blank -%}
+          <figure class="jsda-quote">
+            <blockquote>&ldquo;{{ section.settings.quote | escape }}&rdquo;</blockquote>
+            <figcaption>{{ section.settings.quote_author | escape }}</figcaption>
+          </figure>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="jsda-wrap jsda-craft">
+    {%- if section.settings.craft_image_1 != blank -%}
+      <figure class="jsda-craft__one">
+        {{
+          section.settings.craft_image_1
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            widths: '400, 720, 1200',
+            sizes: '(min-width: 900px) 34vw, 100vw',
+            alt: section.settings.craft_alt_1
+        }}
+        {%- if section.settings.craft_caption_1 != blank -%}
+          <figcaption>{{ section.settings.craft_caption_1 | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+    <div class="jsda-craft__text">
+      <h2>{{ section.settings.craft_heading | escape }}</h2>
+      <div class="jsda-rte">{{ section.settings.craft_text }}</div>
+    </div>
+    {%- if section.settings.craft_image_2 != blank -%}
+      <figure class="jsda-craft__two">
+        {{
+          section.settings.craft_image_2
+          | image_url: width: 1800
+          | image_tag:
+            loading: 'lazy',
+            widths: '500, 800, 1200, 1800',
+            sizes: '(min-width: 900px) 50vw, 100vw',
+            alt: section.settings.craft_alt_2
+        }}
+        {%- if section.settings.craft_caption_2 != blank -%}
+          <figcaption>{{ section.settings.craft_caption_2 | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+  </section>
+
+  {%- if collection_links.size > 0 -%}
+    <section class="jsda-wrap jsda-make">
+      <h2>{{ section.settings.make_heading | escape }}</h2>
+      <nav aria-label="{{ section.settings.make_heading | escape }}">
+        <ul>
+          {%- for block in collection_links -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link | default: '/collections/all' }}">{{ block.settings.label | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </section>
+  {%- endif -%}
+
+  <section class="jsda-studio">
+    <div class="jsda-wrap jsda-studio__inner">
+      <div>
+        <h2>{{ section.settings.studio_heading | escape }}</h2>
+        <div class="jsda-rte">{{ section.settings.studio_text }}</div>
+      </div>
+      <div>
+        <h2>{{ section.settings.cta_heading | escape }}</h2>
+        <div class="jsda-rte">{{ section.settings.cta_text }}</div>
+        <div class="jsda-btns">
+          {%- if section.settings.button_1_label != blank -%}
+            <a class="jsda-btn" href="{{ section.settings.button_1_link | default: '/collections/all' }}">
+              {{- section.settings.button_1_label | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a class="jsda-btn jsda-btn--ghost" href="{{ section.settings.button_2_link }}">
+              {{- section.settings.button_2_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+{% schema %}
+{
+  "name": "About page",
+  "tag": "section",
+  "class": "jsd-about",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "header", "content": "Top of page" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "lead", "label": "Intro" },
+    { "type": "image_picker", "id": "hero_image", "label": "Photo" },
+    { "type": "text", "id": "hero_alt", "label": "Photo description" },
+    { "type": "header", "content": "Our story" },
+    { "type": "text", "id": "story_heading", "label": "Heading" },
+    { "type": "richtext", "id": "story_text", "label": "Text" },
+    { "type": "header", "content": "Founders" },
+    { "type": "text", "id": "founders_heading", "label": "Heading" },
+    { "type": "richtext", "id": "founders_text", "label": "Text" },
+    { "type": "image_picker", "id": "founders_image", "label": "Founder photo (optional)" },
+    { "type": "text", "id": "founders_alt", "label": "Founder photo description" },
+    { "type": "textarea", "id": "quote", "label": "Quote" },
+    { "type": "text", "id": "quote_author", "label": "Quote by" },
+    { "type": "header", "content": "The craft" },
+    { "type": "text", "id": "craft_heading", "label": "Heading" },
+    { "type": "richtext", "id": "craft_text", "label": "Text" },
+    { "type": "image_picker", "id": "craft_image_1", "label": "Tall photo" },
+    { "type": "text", "id": "craft_alt_1", "label": "Tall photo description" },
+    { "type": "text", "id": "craft_caption_1", "label": "Tall photo caption" },
+    { "type": "image_picker", "id": "craft_image_2", "label": "Second photo" },
+    { "type": "text", "id": "craft_alt_2", "label": "Second photo description" },
+    { "type": "text", "id": "craft_caption_2", "label": "Second photo caption" },
+    { "type": "header", "content": "What we make" },
+    { "type": "text", "id": "make_heading", "label": "Heading" },
+    { "type": "header", "content": "Studio and shop" },
+    { "type": "text", "id": "studio_heading", "label": "Studio heading" },
+    { "type": "richtext", "id": "studio_text", "label": "Studio text" },
+    { "type": "text", "id": "cta_heading", "label": "Shop heading" },
+    { "type": "richtext", "id": "cta_text", "label": "Shop text" },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 text" },
+    { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 text" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "settings": [
+        { "type": "text", "id": "year", "label": "Year" },
+        { "type": "text", "id": "text", "label": "What happened" }
+      ]
+    },
+    {
+      "type": "collection_link",
+      "name": "Collection link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

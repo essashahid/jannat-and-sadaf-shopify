@@ -181,8 +181,6 @@
           {%- for block in fabric_items -%}
             {%- liquid
               assign fabric_name_lower = block.settings.collection_name | downcase | strip
-              # Tiles were renamed on 2026-11-18 (Pret -> Everyday Wear, Formals -> Occasion Wear);
-              # both names keep the same fallbacks.
               assign fabric_asset = ''
               if fabric_name_lower == 'pret' or fabric_name_lower == 'everyday wear'
                 assign fabric_asset = 'collection-pret.jpg'
@@ -206,17 +204,17 @@
             <a href="{{ block.settings.collection_link | default: '/collections/all' }}" class="sak-tile" {{ block.shopify_attributes }}>
               <div class="sak-tile__media">
                 {%- if block.settings.collection_image != blank -%}
-                  <img src="{{ block.settings.collection_image | image_url: width: 1200 }}" alt="" loading="lazy" width="1200" height="1500">
+                  <img src="{{ block.settings.collection_image | image_url: width: 1200 }}" alt="{{ block.settings.collection_name | default: 'Collection' | escape }}" loading="lazy" width="1200" height="1500">
                 {%- elsif fabric_image != blank -%}
                   <img
                     src="{{ fabric_image | image_url: width: 1200 }}"
                     srcset="{{ fabric_image | image_url: width: 600 }} 600w, {{ fabric_image | image_url: width: 800 }} 800w, {{ fabric_image | image_url: width: 1000 }} 1000w, {{ fabric_image | image_url: width: 1400 }} 1400w"
-                    sizes="(min-width: 1024px) 25vw, (min-width: 750px) 50vw, 100vw"
-                    alt=""
+                    sizes="(min-width: 1024px) 20vw, (min-width: 750px) 50vw, 100vw"
+                    alt="{{ block.settings.collection_name | default: 'Collection' | escape }}"
                     loading="lazy"
                   >
                 {%- elsif fabric_asset != '' -%}
-                  <img src="{{ fabric_asset | asset_url }}" alt="" loading="lazy">
+                  <img src="{{ fabric_asset | asset_url }}" alt="{{ block.settings.collection_name | default: 'Collection' | escape }}" loading="lazy">
                 {%- else -%}
                   {{ 'collection-1' | placeholder_svg_tag: 'sak-tile__placeholder' }}
                 {%- endif -%}
@@ -289,13 +287,18 @@
                   {{ 'product-1' | placeholder_svg_tag: 'sak-product__placeholder' }}
                 {%- endif -%}
                 {%- if product.media[1] -%}
-                  <img class="sak-product__img sak-product__img--hover" src="{{ product.media[1] | image_url: width: 480, format: 'jpg' }}" alt="" loading="lazy" width="600" height="800">
+                  <img class="sak-product__img sak-product__img--hover" src="{{ product.media[1] | image_url: width: 480, format: 'jpg' }}" alt="{{ product.title | escape }}, alternate view" loading="lazy" width="600" height="800">
                 {%- endif -%}
               </div>
               <div class="sak-product__info">
                 <h3 class="sak-product__name">{{ product.title }}</h3>
                 <p class="sak-product__price">
-                  {% render 'sale-price', product: product, sale_class: 'sak-product__price--sale', was_class: 'sak-product__price--was' %}
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="sak-product__price--sale">{{ product.price | money }}</span>
+                    <s class="sak-product__price--was">{{ product.compare_at_price | money }}</s>
+                  {%- else -%}
+                    {{ product.price | money }}
+                  {%- endif -%}
                 </p>
               </div>
             </a>
@@ -359,7 +362,12 @@
           </h2>
           {%- unless spotlight_product.price == 0 -%}
             <p class="sak-spotlight__price">
-              {% render 'sale-price', product: spotlight_product, sale_class: 'sak-spotlight__price--sale', was_class: 'sak-spotlight__price--strike' %}
+              {%- if spotlight_product.compare_at_price > spotlight_product.price -%}
+                <span class="sak-spotlight__price--sale">{{ spotlight_product.price | money }}</span>
+                <s class="sak-spotlight__price--strike">{{ spotlight_product.compare_at_price | money }}</s>
+              {%- else -%}
+                {{ spotlight_product.price | money }}
+              {%- endif -%}
             </p>
           {%- endunless -%}
           {%- if section.settings.spotlight_body != blank -%}
@@ -377,7 +385,7 @@
 {%- comment -%} ============ MARQUEE STRIP ============ {%- endcomment -%}
 <section class="sak-section sak-marquee" aria-hidden="true">
   <div class="sak-marquee__track">
-    {%- assign marquee_items = 'Jannat &amp; Sadaf,Atelier,Handcrafted in Pakistan' | split: ',' -%}
+    {%- assign marquee_items = 'Jannat and Sadaf,Atelier,Handcrafted in Pakistan' | split: ',' -%}
     {%- for cycle in (1..3) -%}
       {%- for item in marquee_items -%}
         <span class="sak-marquee__item">{{ item }}</span>
@@ -481,7 +489,7 @@
         {%- endif -%}
         <h2 class="sak-craft__heading">{{ section.settings.atelier_heading | default: 'Handcrafted With Care' }}</h2>
         <p class="sak-craft__body">
-          {{- section.settings.atelier_body | default: 'Every Jannat & Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things.' -}}
+          {{- section.settings.atelier_body | default: 'Every Jannat and Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things.' -}}
         </p>
         {%- if section.settings.atelier_button_text != blank -%}
           <a href="{{ section.settings.atelier_button_link | default: '/pages/behind-the-scenes-our-craft' }}" class="sak-btn sak-btn--dark">
@@ -640,7 +648,7 @@
   <section class="sak-section sak-news">
     <div class="sak-news__inner">
       <p class="sak-head__eyebrow">Newsletter</p>
-      <h2 class="sak-news__heading">{{ section.settings.newsletter_heading | default: 'Join the Jannat & Sadaf List' }}</h2>
+      <h2 class="sak-news__heading">{{ section.settings.newsletter_heading | default: 'Join the Jannat and Sadaf List' }}</h2>
       <p class="sak-news__text">
         {{- section.settings.newsletter_text | default: 'Be the first to discover new collections, styling notes, and early access.' -}}
       </p>
@@ -850,7 +858,7 @@
       "type": "textarea",
       "id": "atelier_body",
       "label": "Paragraph",
-      "default": "Every Jannat & Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things."
+      "default": "Every Jannat and Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things."
     },
     {
       "type": "text",
@@ -1041,7 +1049,7 @@
       "type": "text",
       "id": "newsletter_heading",
       "label": "Heading",
-      "default": "Join the Jannat & Sadaf List"
+      "default": "Join the Jannat and Sadaf List"
     },
     {
       "type": "textarea",

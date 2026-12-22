@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           shopify theme push \
-            --theme 192069992759 \
+            --theme 193385955639 \
             --allow-live \
             --nodelete 2>&1 | tee push.log
 

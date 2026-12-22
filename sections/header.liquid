@@ -273,11 +273,20 @@
     {% if settings.logo %}
     "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
+    "image": {{ "hero-banner.jpg" | file_url | prepend: "https:" | json }},
     "description": "Luxury Pakistani pret, block print and formals, handcrafted to order in Lahore.",
+    "foundingDate": "2008",
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Faisalabad, Pakistan"
+    },
     "email": "info@jannatandsadaf.com",
+    "telephone": "+923717459654",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "117 C, Street 23, DHA Phase 6",
       "addressLocality": "Lahore",
+      "postalCode": "54000",
       "addressCountry": "PK"
     },
     "founder": [
@@ -295,7 +304,8 @@
     ],
     "sameAs": [
       "https://www.instagram.com/jannatandsadaf",
-      "https://www.facebook.com/jannatarshad/"
+      "https://www.facebook.com/jannatarshad/",
+      "https://www.linkedin.com/company/jannatandsadaf"
     ]
   }
 </script>
@@ -310,7 +320,6 @@
   }
 </script>
 {%- endif -%}
-
 
 <header-component
   id="header-component"

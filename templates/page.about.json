@@ -1,0 +1,119 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "jsd-about",
+      "blocks": {
+        "m_2008": {
+          "type": "milestone",
+          "settings": {
+            "year": "2008",
+            "text": "Jannat and Sadaf begins as a home-based label in Faisalabad."
+          }
+        },
+        "m_2010": {
+          "type": "milestone",
+          "settings": {
+            "year": "2010",
+            "text": "Jannat completes a course in pattern cutting and design philosophy at Central Saint Martins, London."
+          }
+        },
+        "m_2025": {
+          "type": "milestone",
+          "settings": {
+            "year": "2025",
+            "text": "Our atelier moves to Lahore, where every piece is now made."
+          }
+        },
+        "c_everyday": {
+          "type": "collection_link",
+          "settings": {
+            "label": "Everyday Wear",
+            "link": "shopify://collections/pret"
+          }
+        },
+        "c_sets": {
+          "type": "collection_link",
+          "settings": {
+            "label": "Matching Sets",
+            "link": "shopify://collections/co-ord-sets"
+          }
+        },
+        "c_occasion": {
+          "type": "collection_link",
+          "settings": {
+            "label": "Occasion Wear",
+            "link": "shopify://collections/formals"
+          }
+        },
+        "c_festive": {
+          "type": "collection_link",
+          "settings": {
+            "label": "Festive Wear",
+            "link": "shopify://collections/festive-wear"
+          }
+        },
+        "c_dinner": {
+          "type": "collection_link",
+          "settings": {
+            "label": "Dinner Wear",
+            "link": "shopify://collections/dinner-wear"
+          }
+        }
+      },
+      "block_order": [
+        "m_2008",
+        "m_2010",
+        "m_2025",
+        "c_everyday",
+        "c_sets",
+        "c_occasion",
+        "c_festive",
+        "c_dinner"
+      ],
+      "settings": {
+        "eyebrow": "About us",
+        "heading": "Cut in Lahore.\nWorn everywhere.",
+        "lead": "<p>Jannat and Sadaf makes Pakistani clothing to order, one piece at a time.</p>",
+        "hero_image": "shopify://shop_images/WhatsApp_Image_2026-12-22_at_12.16.10.jpg",
+        "hero_alt": "Yellow silk jacket with hand embroidery, beadwork, pearls and a sequin tassel",
+        "story_heading": "Our story",
+        "story_text": "<p>We started our label in 2008, from home in Faisalabad, when we couldn't find many designers working on silhouettes and bespoke tailoring. The idea was simple: keep traditional artisan skills alive by putting them into clothes women want to wear today.</p><p>What started at home grew into a label shown at exhibitions in the UAE, the United Kingdom, the United States and Bangladesh, with couture shown at Bridal Asia. In 2025, we moved our atelier to Lahore, where every piece is now made.</p>",
+        "founders_heading": "The founders",
+        "founders_text": "<p>Jannat and Sadaf was founded by sisters-in-law Jannat Shahid and Sadaf Aamir in 2008.</p><p>Today, Jannat leads the creative direction of the label, guided by a love for interesting silhouettes, fine bespoke tailoring and the exploration of new techniques in hand embroidery. In 2010 she completed a course at Central Saint Martins in London, learning pattern cutting and design philosophy.</p><p>Her approach brings together traditional craftsmanship and contemporary design, with an emphasis on thoughtful details, considered proportions and individuality. The aim is to create clothing that feels distinctive yet effortless, with pieces that women can make their own.</p>",
+        "quote": "I have always been drawn to interesting silhouettes and impeccable tailoring, and I want every piece to tell a story about its own character.",
+        "quote_author": "Jannat Shahid, co-founder",
+        "craft_heading": "The craft",
+        "craft_text": "<p>Our pieces bring together colourful block prints, gota work and structured tailoring: old-world techniques cut in contemporary shapes. Embroidery and details are finished by hand, stitch by stitch, so small variations are part of every garment.</p><p>Nothing is made in advance. Each piece is made in our Lahore atelier once your order is confirmed.</p>",
+        "craft_image_1": "shopify://shop_images/WhatsApp_Image_2026-12-22_at_12.16.53.jpg",
+        "craft_alt_1": "Artisans tracing an embroidery pattern by hand onto yellow silk",
+        "craft_caption_1": "Tracing an embroidery pattern onto silk by hand",
+        "craft_image_2": "shopify://shop_images/WhatsApp_Image_2026-12-22_at_12.16.07.jpg",
+        "craft_alt_2": "Pink silk blouse covered in silver hand embroidery, sequins and pearls",
+        "craft_caption_2": "Silver embroidery, sequins and pearls on pink silk",
+        "make_heading": "What we make",
+        "studio_heading": "Visit our studio",
+        "studio_text": "<p>Our studio is at 117 C, Street 23, DHA Phase 6, Lahore, and is open by appointment only.</p><p>To book a visit, message us on WhatsApp at <a href=\"https://wa.me/923717459654\">+92 371 7459654</a> or email <a href=\"mailto:info@jannatandsadaf.com\">info@jannatandsadaf.com</a>.</p>",
+        "cta_heading": "See the collection",
+        "cta_text": "<p>Everything is made to order, for you.</p>",
+        "button_1_label": "Shop all",
+        "button_1_link": "shopify://collections/all",
+        "button_2_label": "WhatsApp us",
+        "button_2_link": "https://wa.me/923717459654",
+        "founders_image": "shopify://shop_images/Slate-Model.jpg",
+        "founders_alt": "Jannat Shahid, co-founder of Jannat and Sadaf, wearing the Slate set"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

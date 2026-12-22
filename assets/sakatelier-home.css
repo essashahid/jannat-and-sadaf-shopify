@@ -1248,3 +1248,21 @@ html {
 .sak-trust__link {
   color: #6b532f;
 }
+
+/* Five collection tiles (22 Dec): one row on desktop; on tablet the fifth spans the row */
+@media (min-width: 750px) and (max-width: 1023px) {
+  .sak-tiles__grid .sak-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 5;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sak-tiles__grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .sak-tile__body {
+    padding: 28px 24px;
+  }
+}

@@ -16,7 +16,7 @@
           "type": "hero_slide",
           "settings": {
             "image": "shopify://shop_images/hero-banner.jpg",
-            "label": "Everyday Wear",
+            "label": "Luxury Pret",
             "heading": "Handcrafted luxury pret and formal wear",
             "subheading": "Block print, pret, formals and bridal pieces, made to order in Pakistan.",
             "button_text": "Discover the Collection",
@@ -36,25 +36,16 @@
         "fabric_pret": {
           "type": "fabric_collection",
           "settings": {
-            "source_product": "serenade-beige",
+            "source_product": "quiet-sage",
             "collection_name": "Everyday Wear",
             "collection_description": "Everyday eastern wear designed for effortless elegance.",
             "collection_link": "shopify://collections/pret"
           }
         },
-        "fabric_blockprint": {
-          "type": "fabric_collection",
-          "settings": {
-            "source_product": "fuschia-angrakha",
-            "collection_name": "Block Print",
-            "collection_description": "Artisanal prints, refined silhouettes, and festive-ready details.",
-            "collection_link": "shopify://collections/block-print"
-          }
-        },
         "fabric_formals": {
           "type": "fabric_collection",
           "settings": {
-            "source_product": "muted-iris",
+            "source_product": "sitara",
             "collection_name": "Occasion Wear",
             "collection_description": "Handcrafted pieces for occasions that matter.",
             "collection_link": "shopify://collections/formals"
@@ -63,7 +54,7 @@
         "fabric_coord": {
           "type": "fabric_collection",
           "settings": {
-            "source_product": "cape-set",
+            "source_product": "amber",
             "collection_name": "Matching Sets",
             "collection_description": "Matching two-piece sets, made to be worn together.",
             "collection_link": "shopify://collections/co-ord-sets"
@@ -98,15 +89,34 @@
             "article_excerpt": "Exploring the timeless appeal and modern versatility of our premium linens.",
             "article_link": "/blogs/journal/the-art-of-linen"
           }
+        },
+        "fabric_festive": {
+          "type": "fabric_collection",
+          "settings": {
+            "source_product": "lumina",
+            "collection_name": "Festive Wear",
+            "collection_description": "",
+            "collection_link": "shopify://collections/festive-wear"
+          }
+        },
+        "fabric_dinner": {
+          "type": "fabric_collection",
+          "settings": {
+            "source_product": "taupe",
+            "collection_name": "Dinner Wear",
+            "collection_description": "",
+            "collection_link": "shopify://collections/dinner-wear"
+          }
         }
       },
       "block_order": [
         "hero_slide_1",
         "hero_slide_2",
         "fabric_pret",
-        "fabric_blockprint",
-        "fabric_formals",
         "fabric_coord",
+        "fabric_formals",
+        "fabric_festive",
+        "fabric_dinner",
         "journal_1",
         "journal_2",
         "journal_3"
@@ -128,17 +138,17 @@
         "bestsellers_button_text": "Shop New Arrivals",
         "bestsellers_button_link": "shopify://collections/new-in",
         "show_spotlight": true,
-        "spotlight_product": "quiet-sage",
+        "spotlight_product": "wild-iris",
         "spotlight_eyebrow": "Most Loved",
         "spotlight_subtitle": "By Popular Demand",
         "spotlight_body": "A piece our community keeps coming back to. Hand-finished in the atelier — quietly confident, easy to live in.",
-        "spotlight_button": "Shop Quiet Sage",
+        "spotlight_button": "Shop Wild Iris",
         "show_atelier": true,
         "atelier_video_url": "https://cdn.shopify.com/videos/c/vp/941db36b286c4f6ab55e6227bdc7de8d/941db36b286c4f6ab55e6227bdc7de8d.HD-720p-1.6Mbps-91093243.mp4",
         "atelier_video_poster": "https://cdn.shopify.com/s/files/1/0977/7636/9975/files/preview_images/941db36b286c4f6ab55e6227bdc7de8d.thumbnail.0000000000.jpg?v=1786187652",
         "atelier_subtitle": "At the Studio",
         "atelier_heading": "Handcrafted With Care",
-        "atelier_body": "Every Jannat & Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things.",
+        "atelier_body": "Every Jannat and Sadaf piece is shaped slowly — hand embroidery, traditional techniques, and a quiet attention to detail that machines cannot replicate. We believe in fewer, finer things.",
         "atelier_button_text": "Discover Our Craft",
         "atelier_button_link": "shopify://pages/behind-the-scenes-our-craft",
         "show_bts": true,
@@ -157,7 +167,7 @@
         "journal_button_link": "",
         "show_policies": true,
         "policy_1_title": "Delivery Across Pakistan",
-        "policy_1_text": "Pret in 7 to 10 working days. Formals in 15 to 20.",
+        "policy_1_text": "Everyday Wear in 12 to 15 working days. Occasion Wear in 3 to 4 weeks. Festive and Dinner Wear in 4 to 6 weeks.",
         "policy_1_link": "shopify://pages/delivery-timeframe",
         "policy_2_title": "International Shipping",
         "policy_2_text": "Available to most destinations worldwide.",
@@ -169,7 +179,7 @@
         "policy_4_text": "Simple bank transfer, confirmed after your order.",
         "policy_4_link": "",
         "show_newsletter": true,
-        "newsletter_heading": "Join the Jannat & Sadaf List",
+        "newsletter_heading": "Join the Jannat and Sadaf List",
         "newsletter_text": "Be the first to discover new collections, styling notes, and early access."
       }
     }

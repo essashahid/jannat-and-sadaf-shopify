@@ -25,7 +25,7 @@
             "weight": "",
             "letter_spacing": "0.04em",
             "case": "none",
-            "duration": 2
+            "duration": 0
           },
           "blocks": {}
         }
@@ -88,7 +88,7 @@
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
-        "show_country": true,
+        "show_country": false,
         "country_selector_style": false,
         "show_language": true,
         "localization_font": "heading",

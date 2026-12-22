@@ -12,7 +12,7 @@
 
 {%- liquid
   assign wa_number = section.settings.whatsapp_number | default: '923717459654'
-  assign wa_message = section.settings.whatsapp_message | default: 'Hello Jannat & Sadaf, I have a question about your collection.'
+  assign wa_message = section.settings.whatsapp_message | default: 'Hello Jannat and Sadaf, I have a question about your collection.'
 -%}
 
 <footer class="sak-footer">
@@ -56,16 +56,40 @@
         {%- if section.settings.whatsapp_note != blank -%}
           <p class="sak-footer__note">{{ section.settings.whatsapp_note }}</p>
         {%- endif -%}
+
+        <p class="sak-footer__contact">
+          {%- if section.settings.contact_email != blank -%}
+            <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email | escape }}</a><br>
+          {%- endif -%}
+          {%- if section.settings.whatsapp_display != blank -%}
+            <a href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener">WhatsApp {{ section.settings.whatsapp_display | escape }}</a><br>
+          {%- endif -%}
+          {{ section.settings.address | escape }}
+        </p>
       </div>
 
       <nav class="sak-footer__col" aria-label="Shop">
         <p class="sak-footer__col-title">Wardrobe</p>
         <ul class="sak-footer__list">
-          <li><a href="{{ routes.collections_url }}/pret">Pret</a></li>
-          <li><a href="{{ routes.collections_url }}/block-print">Block Print</a></li>
-          <li><a href="{{ routes.collections_url }}/formals">Formals</a></li>
-          <li><a href="{{ routes.collections_url }}/wedding">Wedding</a></li>
-          <li><a href="{{ routes.collections_url }}/clearance" class="sak-footer__link--muted">Clearance</a></li>
+          <li><a href="{{ routes.collections_url }}/pret">Everyday Wear</a></li>
+          <li><a href="{{ routes.collections_url }}/co-ord-sets">Matching Sets</a></li>
+          <li><a href="{{ routes.collections_url }}/formals">Occasion Wear</a></li>
+          <li><a href="{{ routes.collections_url }}/festive-wear">Festive Wear</a></li>
+          <li><a href="{{ routes.collections_url }}/dinner-wear">Dinner Wear</a></li>
+          <li><a href="{{ routes.collections_url }}/special-prices" class="sak-footer__link--muted">Special Prices</a></li>
+        </ul>
+      </nav>
+
+      <nav class="sak-footer__col" aria-label="Information">
+        <p class="sak-footer__col-title">Information</p>
+        <ul class="sak-footer__list">
+          <li><a href="/pages/about-us">About Us</a></li>
+          <li><a href="/policies/refund-policy">Return &amp; Refund Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms &amp; Conditions</a></li>
+          <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/pages/contact">Contact Us</a></li>
+          <li><a href="/pages/faqs">FAQs</a></li>
         </ul>
       </nav>
 
@@ -74,18 +98,9 @@
         <ul class="sak-footer__list">
           <li><a href="/pages/size-chart">How it fits</a></li>
           <li><a href="/pages/delivery-timeframe">Delivery times</a></li>
-          <li><a href="/pages/shipping-handling">Shipping &amp; handling</a></li>
           <li><a href="/pages/exchange-refund-policy">Orders &amp; alterations</a></li>
-        </ul>
-      </nav>
-
-      <nav class="sak-footer__col" aria-label="The house">
-        <p class="sak-footer__col-title">The house</p>
-        <ul class="sak-footer__list">
           <li><a href="/blogs/journal/behind-the-scenes-our-craft">Our craft</a></li>
           <li><a href="/blogs/journal">Journal</a></li>
-          <li><a href="/pages/contact">Contact us</a></li>
-          <li><a href="mailto:info@jannatandsadaf.com">Email us</a></li>
           {%- if section.settings.instagram_url != blank -%}
             <li>
               <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a>
@@ -125,13 +140,6 @@
       <p class="sak-footer__copyright">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}
       </p>
-      <ul class="sak-footer__legal">
-        {%- for policy in shop.policies -%}
-          {%- if policy != blank -%}
-            <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
     </div>
   </div>
 </footer>
@@ -250,6 +258,25 @@
     font-weight: 300;
     color: var(--sak-f-muted);
     margin: 22px 0 0;
+  }
+
+  .sak-footer__contact {
+    font-family: var(--sak-f-sans);
+    font-size: 0.8rem;
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.9;
+    color: var(--sak-f-body);
+    margin: 14px 0 0;
+  }
+
+  .sak-footer__contact a {
+    color: var(--sak-f-charcoal);
+    text-decoration: none;
+  }
+
+  .sak-footer__contact a:hover {
+    color: var(--sak-f-gold);
   }
 
   .sak-footer__col-title {
@@ -478,8 +505,11 @@
     { "type": "text", "id": "statement_line_1", "label": "Statement line 1", "default": "Cut in Lahore." },
     { "type": "text", "id": "statement_line_2", "label": "Statement line 2", "default": "Worn everywhere." },
     { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Country code, no + or spaces.", "default": "923717459654" },
-    { "type": "text", "id": "whatsapp_message", "label": "Pre-filled WhatsApp message", "default": "Hello Jannat & Sadaf, I have a question about your collection." },
-    { "type": "text", "id": "whatsapp_note", "label": "Note under the button", "default": "Replies within a day, Monday to Saturday." },
+    { "type": "text", "id": "whatsapp_message", "label": "Pre-filled WhatsApp message", "default": "Hello Jannat and Sadaf, I have a question about your collection." },
+    { "type": "text", "id": "whatsapp_note", "label": "Note under the button", "default": "Customer service: 10:00 am to 5:00 pm (Monday to Friday)" },
+    { "type": "text", "id": "contact_email", "label": "Contact email", "default": "info@jannatandsadaf.com" },
+    { "type": "text", "id": "whatsapp_display", "label": "WhatsApp number as shown", "default": "+92 371 7459654" },
+    { "type": "text", "id": "address", "label": "Address", "default": "117 C, Street 23, DHA Phase 6, Lahore (studio by appointment only)" },
     { "type": "text", "id": "instagram_url", "label": "Instagram URL", "default": "https://www.instagram.com/jannatandsadaf/" },
 
     { "type": "header", "content": "Mailing list" },
@@ -489,7 +519,7 @@
     { "type": "header", "content": "Policy strip" },
     { "type": "checkbox", "id": "show_policies", "label": "Show policy strip", "default": true },
     { "type": "text", "id": "policy_1_label", "label": "1 label", "default": "Delivery" },
-    { "type": "text", "id": "policy_1_text", "label": "1 text", "default": "Pret in 7–10 working days. Formals in 15–20." },
+    { "type": "text", "id": "policy_1_text", "label": "1 text", "default": "Everyday Wear in 12–15 working days. Occasion Wear in 3–4 weeks. Festive & Dinner Wear in 4–6 weeks." },
     { "type": "text", "id": "policy_2_label", "label": "2 label", "default": "Worldwide" },
     { "type": "text", "id": "policy_2_text", "label": "2 text", "default": "We ship internationally. Duties payable on arrival." },
     { "type": "text", "id": "policy_3_label", "label": "3 label", "default": "Made to Order" },
